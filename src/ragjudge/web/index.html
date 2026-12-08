@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ragjudge · answers you can check</title>
+  <link rel="stylesheet" href="/static/style.css?v=1.0.1">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">rj</span>
+    <div>
+      <h1>ragjudge</h1>
+      <p class="tag">Ask a document. Every answer comes with proof, or a warning.</p>
+    </div>
+  </div>
+  <div class="status">
+    <span id="doc-name" class="doc">loading…</span>
+    <span id="mode-pill" class="pill">…</span>
+    <label class="upload btn ghost" title="Replace the document with your own PDF">
+      Use my PDF <input id="upload" type="file" accept=".pdf,.txt,.md" hidden>
+    </label>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-view="ask" role="tab">Ask</button>
+  <button class="tab" data-view="scores" role="tab">Scoreboard</button>
+  <button class="tab" data-view="how" role="tab">How it works</button>
+</nav>
+
+<main>
+  <!-- ASK ------------------------------------------------------------------ -->
+  <section id="view-ask" class="view active">
+    <div class="ask-layout">
+      <div class="chat-col">
+        <div id="thread" class="thread">
+          <div class="empty" id="empty">
+            <h2>What do you want to know?</h2>
+            <p>Answers come only from the document. Each one is checked statement by statement, and
+              you can click through to the exact page it came from.</p>
+            <div class="chips" id="suggestions"></div>
+          </div>
+        </div>
+        <form id="ask-form" class="composer">
+          <input id="q" autocomplete="off" maxlength="500"
+                 placeholder="e.g. How long can I keep a hire car if mine is written off?">
+          <button class="btn" id="ask-btn" type="submit">Ask</button>
+        </form>
+      </div>
+      <aside class="viewer" id="viewer">
+        <div class="viewer-head">
+          <strong id="viewer-title">Source page</strong>
+          <span class="muted" id="viewer-sub">Click a citation to see where an answer came from.</span>
+        </div>
+        <div class="viewer-body" id="viewer-body">
+          <div class="viewer-empty">The page will appear here, with the supporting text highlighted.</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SCOREBOARD ----------------------------------------------------------- -->
+  <section id="view-scores" class="view">
+    <div id="scores" class="scores"><p class="muted">Loading benchmark…</p></div>
+  </section>
+
+  <!-- HOW IT WORKS ---------------------------------------------------------- -->
+  <section id="view-how" class="view">
+    <article class="how">
+      <h2>How it works, in plain words</h2>
+      <p class="lead">Chatbots that read documents have one big problem: they sometimes make things up
+        and sound sure about it. This one is built so you can see when that happens.</p>
+
+      <ol class="steps">
+        <li>
+          <h3>1 · Find the right pages</h3>
+          <p>Your question is matched against the document two ways at once: by exact words
+            (great for amounts, names and phone numbers) and by meaning (so “someone keyed my car”
+            still finds the vandalism section). A second model then rereads the best candidates
+            closely and puts the most relevant first.</p>
+        </li>
+        <li>
+          <h3>2 · Write a short answer</h3>
+          <p>Llama writes the answer using only those passages, citing each one like [1].
+            If the answer isn't there it says so instead of guessing. Without an API key the app still works:
+            it quotes the most relevant sentences word for word.</p>
+        </li>
+        <li>
+          <h3>3 · Check every statement</h3>
+          <p>The answer is split into single facts. Each fact is checked against the source by two
+            independent checkers: a small model trained only to tell whether one text proves another,
+            and an LLM judge that has to copy the exact proving sentence. If the quote isn't really in the
+            document, its vote doesn't count.</p>
+        </li>
+        <li>
+          <h3>4 · Show the verdict</h3>
+          <p><span class="badge grounded">Grounded</span> every statement is backed.
+            <span class="badge partly">Partly grounded</span> some are not: check them.
+            <span class="badge ungrounded">Not grounded</span> don't rely on it.
+            <span class="badge declined">Declined</span> the document doesn't cover this.</p>
+        </li>
+      </ol>
+
+      <details class="tech">
+        <summary>Technical details</summary>
+        <ul>
+          <li><b>Chunking:</b> page-bounded, ~900 characters with overlap; each chunk is indexed with its
+            section heading so short clauses keep their context.</li>
+          <li><b>Retrieval:</b> BM25 + <code>bge-small-en-v1.5</code> embeddings fused with Reciprocal Rank
+            Fusion, then re-ranked by the <code>ms-marco-MiniLM-L-6-v2</code> cross-encoder. Low re-ranker
+            confidence triggers a refusal.</li>
+          <li><b>Generation:</b> Meta Llama API (OpenAI-compatible endpoint), temperature 0, mandatory
+            citations; extractive fallback when the API is unavailable.</li>
+          <li><b>Judge:</b> claim decomposition → per-claim verification by a DeBERTa-v3 NLI model
+            (MNLI/FEVER/DocNLI) and an LLM verifier with verbatim-quote anchoring → weighted vote.
+            Faithfulness = share of supported claims.</li>
+          <li><b>Evaluation:</b> hand-written gold Q&amp;A with page labels and required key facts;
+            the judge itself is scored against human-labelled faithful / hallucinated answers.</li>
+        </ul>
+      </details>
+    </article>
+  </section>
+</main>
+
+<template id="tpl-turn">
+  <div class="turn">
+    <div class="q"></div>
+    <div class="a card">
+      <div class="verdict"></div>
+      <div class="answer-text"></div>
+      <div class="note"></div>
+      <details class="claims"><summary>Why this verdict</summary><ul></ul></details>
+      <details class="sources"><summary>Passages used</summary><ol></ol></details>
+      <div class="meta muted"></div>
+    </div>
+  </div>
+</template>
+
+<script src="/static/app.js?v=1.0.1"></script>
+</body>
+</html>
