@@ -37,7 +37,9 @@ class Settings(BaseSettings):
     chunk_overlap_chars: int = 150
     candidates: int = 30  # how many chunks hybrid search hands to the re-ranker
     context_chunks: int = 5  # how many chunks the answer is written from
-    abstain_below: float = 0.02  # re-ranker confidence under which we say "not in the document"
+    # re-ranker confidence under which we say "not in the document" (tuned on a dev set of
+    # 20 questions kept separate from the benchmark, see README)
+    abstain_below: float = 0.1
 
     # --- Judge ---
     support_threshold: float = 0.5

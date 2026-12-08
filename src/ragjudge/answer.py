@@ -83,7 +83,7 @@ class Answerer:
         self,
         rerank_model: str,
         llm: ChatClient | None = None,
-        abstain_below: float = 0.02,
+        abstain_below: float = 0.1,
     ):
         self.rerank_model = rerank_model
         self.llm = llm
@@ -174,8 +174,16 @@ def extract_candidates(hits: list[Hit]) -> list[tuple[int, str]]:
         for li, line in enumerate(lines):
             if line.startswith("• ") and li > 0 and lines[li - 1].rstrip().endswith(":"):
                 continue  # already attached to its lead-in sentence below
-            for s in split_sentences(line):
+            sents = split_sentences(line)
+            skip = False
+            for k, s in enumerate(sents):
+                if skip:
+                    skip = False
+                    continue
                 s = s.lstrip("•✘✔ ").strip()
+                # contact blocks read "Need to claim? 0345 878 6261": keep the pair together
+                if s.endswith("?") and k + 1 < len(sents) and len(sents[k + 1]) < 40:
+                    s, skip = f"{s} {sents[k + 1]}", True
                 if s.endswith(":"):
                     bullets = []
                     for nxt in lines[li + 1 :]:
