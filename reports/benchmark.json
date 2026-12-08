@@ -1,0 +1,1329 @@
+{
+  "generated_at": "2026-12-08 20:29 UTC",
+  "documents": [
+    "motor-policy-booklet.pdf"
+  ],
+  "chunks": 156,
+  "status": {
+    "documents": [
+      "motor-policy-booklet.pdf"
+    ],
+    "chunks": 156,
+    "llm": {
+      "configured": true,
+      "active": false,
+      "model": "Llama-4-Maverick-17B-128E-Instruct-FP8",
+      "reason": "LLM unavailable: this key has no access to the requested model ({\"error\":{\"message\":\"The requested model is not available for your application.\",\"type\":\"permission_error\",\"param\":null,\"code\":\"permission_denied\"}})"
+    },
+    "models": {
+      "embedding": "BAAI/bge-small-en-v1.5",
+      "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "nli": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-docnli-ling-2c"
+    }
+  },
+  "retrieval": [
+    {
+      "system": "Keyword search (BM25)",
+      "hit@1": 0.7885,
+      "hit@3": 0.9423,
+      "hit@5": 0.9808,
+      "mrr@5": 0.8676,
+      "ms_per_query": 0
+    },
+    {
+      "system": "Embedding search (bge-small)",
+      "hit@1": 0.8846,
+      "hit@3": 0.9808,
+      "hit@5": 0.9808,
+      "mrr@5": 0.9295,
+      "ms_per_query": 285
+    },
+    {
+      "system": "Hybrid (BM25 + embeddings, RRF)",
+      "hit@1": 0.8846,
+      "hit@3": 0.9808,
+      "hit@5": 0.9808,
+      "mrr@5": 0.9327,
+      "ms_per_query": 22
+    },
+    {
+      "system": "Hybrid + cross-encoder re-rank",
+      "hit@1": 0.9423,
+      "hit@3": 1.0,
+      "hit@5": 1.0,
+      "mrr@5": 0.9679,
+      "ms_per_query": 1212
+    }
+  ],
+  "end_to_end": {
+    "summary": {
+      "questions": 57,
+      "answerable": 52,
+      "out_of_scope": 5,
+      "answer_accuracy": 0.8269,
+      "mean_correctness": 0.5846,
+      "mean_faithfulness": 1.0,
+      "grounded_rate": 1.0,
+      "citation_page_hit": 0.9423,
+      "refused_out_of_scope": 0.4,
+      "wrongly_refused": 0.0,
+      "latency_p50_ms": 8389,
+      "latency_p95_ms": 15585,
+      "answer_mode": "extractive",
+      "accuracy_by_category": {
+        "automated cars": 1.0,
+        "claims": 0.6667,
+        "contacts": 0.6667,
+        "contract": 1.0,
+        "courtesy car": 1.0,
+        "driving abroad": 1.0,
+        "electric cars": 1.0,
+        "exclusions": 1.0,
+        "glossary": 1.0,
+        "hire car": 1.0,
+        "keys": 0.5,
+        "legal cover": 0.5,
+        "liability": 1.0,
+        "misfuelling": 1.0,
+        "new car replacement": 0.6667,
+        "no claim discount": 1.0,
+        "personal accident": 0.0,
+        "personal belongings": 0.0,
+        "personal benefits": 0.0,
+        "repairs": 1.0,
+        "theft": 1.0,
+        "vandalism": 1.0,
+        "windscreen": 1.0
+      }
+    },
+    "items": [
+      {
+        "id": "q01",
+        "category": "claims",
+        "question": "How much will the insurer pay if my car is damaged?",
+        "answer": "If we're dealing with your claim under sections 2 or 4 of your policy and the loss or damage happens outside the territorial limits, we'll either: repay your travel costs up to \u00a350 per day, up to a total of \u00a3500 per claim, or; treat your claim as if it happened within the territorial limits so long as:; you can get your car back to the territorial limits for it to be repaired, or; your car is written off, or is stolen and not recovered. [2]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": false,
+        "correctness": 0.0047,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          29
+        ],
+        "gold_pages": [
+          3
+        ],
+        "latency_ms": 11388
+      },
+      {
+        "id": "q02",
+        "category": "theft",
+        "question": "Am I covered for theft if I leave the keys in the car?",
+        "answer": "While driving your car abroad, we'll cover your car keys if they are stolen when: You have Comprehensive cover and you've added Foreign Use Extension to your cover before you travel (this will be shown on your car insurance details); You have Comprehensive Plus cover, where 90 days of Foreign Use Extension is included for each insured period. [2] For example, if anyone who uses your car: Left the car keys unattended in or on the car; Left the car unattended and unlocked. This includes leaving windows, roof panels or hoods open or unlocked. [3]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.0032,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          15,
+          16
+        ],
+        "gold_pages": [
+          3,
+          15
+        ],
+        "latency_ms": 16841
+      },
+      {
+        "id": "q03",
+        "category": "courtesy car",
+        "question": "What engine size is the courtesy car?",
+        "answer": "If you claim under section 2 or 4 of your policy and your car is being repaired by an approved repairer: You will get a courtesy car to keep you mobile while your car is being repaired, subject to availability; The courtesy car will be a small hatchback car with an engine size of up to 1000cc; Your policy will cover you (or any other driver named on your certificate of motor insurance) to drive the courtesy car. [1] The courtesy car will be a small hatchback car with an engine size of up to 1000cc. [1]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.999,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          17
+        ],
+        "gold_pages": [
+          17
+        ],
+        "latency_ms": 13534
+      },
+      {
+        "id": "q04",
+        "category": "courtesy car",
+        "question": "On Third Party, Fire and Theft, what excess do I pay for an accidental damage claim on the courtesy car?",
+        "answer": "If your insurance cover is third party, fire and theft, we'll also provide cover under sections 4 and 5 for the courtesy car. [1] If you claim under these sections, you'll have to pay the first: \u00a3250 if you claim under section 4 for accidental damage; \u00a3115 if you claim under section 5 for windscreen replacement; \u00a325 if you claim for windscreen repair. [1]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.9805,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          17
+        ],
+        "gold_pages": [
+          17,
+          8
+        ],
+        "latency_ms": 8389
+      },
+      {
+        "id": "q05",
+        "category": "courtesy car",
+        "question": "What is the excess for a windscreen replacement on the courtesy car if I have Third Party, Fire and Theft cover?",
+        "answer": "If your insurance cover is third party, fire and theft, we'll also provide cover under sections 4 and 5 for the courtesy car. [1] \u00a3115 if you claim under section 5 for windscreen replacement. [1]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.029,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          17
+        ],
+        "gold_pages": [
+          17
+        ],
+        "latency_ms": 7086
+      },
+      {
+        "id": "q06",
+        "category": "courtesy car",
+        "question": "How much do I pay towards a windscreen repair on the courtesy car under Third Party, Fire and Theft?",
+        "answer": "If you claim under these sections, you'll have to pay the first: \u00a3250 if you claim under section 4 for accidental damage; \u00a3115 if you claim under section 5 for windscreen replacement; \u00a325 if you claim for windscreen repair. [1] \u00a3115 if you claim under section 5 for windscreen replacement. [1]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.9438,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          17
+        ],
+        "gold_pages": [
+          17
+        ],
+        "latency_ms": 8450
+      },
+      {
+        "id": "q07",
+        "category": "courtesy car",
+        "question": "Do I get a courtesy car if my car is written off?",
+        "answer": "If your car is written off, or is stolen and not recovered, you won't get a courtesy car. [1] If you claim under section 2 or 4 of your policy and your car is being repaired by an approved repairer: You will get a courtesy car to keep you mobile while your car is being repaired, subject to availability; The courtesy car will be a small hatchback car with an engine size of up to 1000cc; Your policy will cover you (or any other driver named on your certificate of motor insurance) to drive the courtesy car. [2]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.979,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          17
+        ],
+        "gold_pages": [
+          17
+        ],
+        "latency_ms": 17068
+      },
+      {
+        "id": "q08",
+        "category": "liability",
+        "question": "What is the limit for damage to other people's property under the liability section?",
+        "answer": "\u00a320,000,000 per accident (includes all costs and expenses) Section 2: Fire and theft Fire damage to your car [1] We'll provide cover if you're found to be legally responsible to other people for an accident involving your car that: injures or kills someone, and/or; damages someone else's property. [2]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.0604,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          8,
+          11
+        ],
+        "gold_pages": [
+          8
+        ],
+        "latency_ms": 6273
+      },
+      {
+        "id": "q09",
+        "category": "personal accident",
+        "question": "What injuries does personal accident cover pay out for, and how soon must they happen?",
+        "answer": "If you or your partner are accidentally injured while travelling in or getting in or out of your car, we'll pay you or your legal representatives up to the amounts shown in 'What your cover includes' on page 8. [1] If we insure you for personal accident under another of our insurance policies, U K Insurance Limited will only pay out on one of your policies. [2]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": false,
+        "correctness": 0.0008,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          21
+        ],
+        "gold_pages": [
+          21
+        ],
+        "latency_ms": 9069
+      },
+      {
+        "id": "q10",
+        "category": "new car replacement",
+        "question": "How new must my car be to get new car replacement on Comprehensive Plus?",
+        "answer": "We'll provide this cover so long as: You're the first and only registered keeper; If you have Comprehensive cover, your car is less than 1 year old when it's stolen or damaged; If you have Comprehensive Plus cover, your car is less than 2 years old when it's stolen or damaged. [1] If you have Comprehensive Plus cover, your car is less than 2 years old when it's stolen or damaged. [1]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.9922,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          22
+        ],
+        "gold_pages": [
+          22
+        ],
+        "latency_ms": 12458
+      },
+      {
+        "id": "q11",
+        "category": "new car replacement",
+        "question": "How old can my car be for new car replacement on a Comprehensive policy?",
+        "answer": "If you have Comprehensive cover, your car is less than 1 year old when it's stolen or damaged. [1] If you have Comprehensive Plus cover, your car is less than 2 years old when it's stolen or damaged. [1]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.9775,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          22
+        ],
+        "gold_pages": [
+          22
+        ],
+        "latency_ms": 10012
+      },
+      {
+        "id": "q12",
+        "category": "new car replacement",
+        "question": "When will my damaged new car be replaced rather than repaired?",
+        "answer": "Replace \u2013 we'll replace whatever is lost or damaged if that's more cost-effective than repairing. [2] Your car will not qualify for repair under our 5-year Guarantee if the cause is a lack of maintenance, wear and tear, or a subsequent incident. [3]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": false,
+        "correctness": 0.0005,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          7,
+          14
+        ],
+        "gold_pages": [
+          22
+        ],
+        "latency_ms": 9832
+      },
+      {
+        "id": "q13",
+        "category": "personal belongings",
+        "question": "Which personal belongings are not covered?",
+        "answer": "We do not cover speed assessment detection devices or any personal portable electronic or entertainment equipment (this may be covered under the Personal Belongings cover in Section 6 of this policy). [2] But not any personal portable electronic or entertainment equipment that isn't specifically designed to be used in your car (this may be covered under the Personal Belongings cover in Section 6 of this policy). [3]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": false,
+        "correctness": 0.0072,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          4,
+          5
+        ],
+        "gold_pages": [
+          22
+        ],
+        "latency_ms": 9187
+      },
+      {
+        "id": "q14",
+        "category": "vandalism",
+        "question": "How do I report vandalism to my car?",
+        "answer": "If you claim, you'll need to: Pay the excess that applies to accidental damage claims when the car is unattended; Report the vandalism to the police. To do this, call 101 (unless it's an emergency); Get a crime reference number from the police and give it to us. [1]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.0039,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          22
+        ],
+        "gold_pages": [
+          22
+        ],
+        "latency_ms": 7762
+      },
+      {
+        "id": "q15",
+        "category": "vandalism",
+        "question": "Does the Vandalism Promise cover damage caused by another vehicle?",
+        "answer": "Our Vandalism Promise doesn't cover damage caused by another vehicle. [1] If you claim for damage to your car that's a result of vandalism, this won't affect the No Claim Discount on this policy. [2]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.9966,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          22
+        ],
+        "gold_pages": [
+          22
+        ],
+        "latency_ms": 6763
+      },
+      {
+        "id": "q16",
+        "category": "no claim discount",
+        "question": "How many claims can I make with Protected No Claim Discount?",
+        "answer": "Discount (NCD) if you make a claim, unless you make more than 2 claims in 3 years. [1] Protected NCD means that you can make up to 2 claims in 3 years of insurance in a row, and this won't affect the NCD on this policy. [1]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.9258,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          30
+        ],
+        "gold_pages": [
+          30,
+          10
+        ],
+        "latency_ms": 7115
+      },
+      {
+        "id": "q17",
+        "category": "no claim discount",
+        "question": "How many years of No Claim Discount do I need before I can protect it?",
+        "answer": "Discount (NCD) if you make a claim, unless you make more than 2 claims in 3 years. [1] Once the NCD owner has a minimum of four years' worth of NCD, you may be able to protect it by paying an additional premium. [1]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.4426,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          30
+        ],
+        "gold_pages": [
+          30
+        ],
+        "latency_ms": 7481
+      },
+      {
+        "id": "q18",
+        "category": "hire car",
+        "question": "With Guaranteed Hire Car Plus, how long can I keep the hire car if I use my own repairer?",
+        "answer": "If you use your own repairer, for up to 21 days in a row while they're repairing your car. [1] If your car can be repaired, and is driveable We'll provide you with a hire car from the point your car goes in for repair: If you use our approved repairer, until they've repaired your car; If you use your own repairer, for up to 21 days in a row while they're repairing your car. [2]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.998,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          28
+        ],
+        "gold_pages": [
+          28,
+          10
+        ],
+        "latency_ms": 14949
+      },
+      {
+        "id": "q19",
+        "category": "hire car",
+        "question": "If no hire car can be provided, how much travel cost will be repaid?",
+        "answer": "If we cannot provide you with a hire car because any of the following applies, we'll repay your travel costs up to \u00a350 per day, up to a total of \u00a3500 per claim if: You're injured during the accident in a way that prevents you from driving; Your car has been professionally adapted to carry a disabled driver or passenger, and a suitable hire car is not available; There are no hire cars available, and no alternative cars are available for hire. [1] If we're dealing with your claim under sections 2 or 4 of your policy and the loss or damage happens outside the territorial limits, we'll either: repay your travel costs up to \u00a350 per day, up to a total of \u00a3500 per claim, or; treat your claim as if it happened within the territorial limits so long as:; you can get your car back to the territorial limits for it to be repaired, or; your car is written off, or is stolen and not recovered. [2]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.9995,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          29
+        ],
+        "gold_pages": [
+          29,
+          10
+        ],
+        "latency_ms": 15585
+      },
+      {
+        "id": "q20",
+        "category": "hire car",
+        "question": "How long do I get a hire car if my car is written off?",
+        "answer": "If your car is written off, or is stolen and not recovered We'll provide you with a hire car for whichever is shortest of these two periods: Up to 21 days in a row; Up to 5 days after our first (or only) payment has been issued to settle your claim. [1] If you remove your Guaranteed Hire Car Plus within 14 days of either your cover starting, or receiving your documents (whichever is later), we'll return any premium you've paid. [2]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.998,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          28,
+          29
+        ],
+        "gold_pages": [
+          28
+        ],
+        "latency_ms": 12887
+      },
+      {
+        "id": "q21",
+        "category": "hire car",
+        "question": "Will I get a hire car if I'm only claiming for windscreen damage?",
+        "answer": "We won't provide you with a hire car if you're only claiming for windscreen or glass damage. [1] \u00a325 if you claim for windscreen repair. [3]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.999,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          17,
+          29
+        ],
+        "gold_pages": [
+          29
+        ],
+        "latency_ms": 11210
+      },
+      {
+        "id": "q22",
+        "category": "hire car",
+        "question": "Can I get a refund if I remove Guaranteed Hire Car Plus?",
+        "answer": "If you remove your Guaranteed Hire Car Plus after this 14-day period, we'll give you a refund that reflects the number of days of cover you've had, unless we've provided you with a hire car during that time. [1] When you return the hire car, this deposit will be refunded to you. [2]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.008,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          29
+        ],
+        "gold_pages": [
+          29
+        ],
+        "latency_ms": 12210
+      },
+      {
+        "id": "q23",
+        "category": "legal cover",
+        "question": "What is the overall limit for Motor Legal Cover claims about the same incident?",
+        "answer": "Overall limit for all claims, including appeals or counterclaims, to do with the same incident [1] The amount shown includes any VAT payable, and is the most we'll pay for all claims, including any appeal or counterclaim to do with the same incident. [2]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": false,
+        "correctness": 0.0001,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          10,
+          24
+        ],
+        "gold_pages": [
+          10,
+          24
+        ],
+        "latency_ms": 5397
+      },
+      {
+        "id": "q24",
+        "category": "contacts",
+        "question": "What is the number for the motor legal helpline?",
+        "answer": "You can ring the 24-hour legal helpline on 0345 246 2408 for confidential legal advice on any private motoring legal problem. [1] If you have Essentials, Comprehensive or Comprehensive Plus cover Motor legal helpline 0345 246 2408 If you have Motor Legal Cover Help with anything else 0345 877 6680 Store these numbers in your phone so you have them available if needed. [2]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.999,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          6,
+          24
+        ],
+        "gold_pages": [
+          6,
+          24
+        ],
+        "latency_ms": 10061
+      },
+      {
+        "id": "q25",
+        "category": "contacts",
+        "question": "What number do I call to make a claim?",
+        "answer": "Windscreen claims 0800 328 9150 [1] If you have Essentials, Comprehensive or Comprehensive Plus cover Motor legal helpline 0345 246 2408 If you have Motor Legal Cover Help with anything else 0345 877 6680 Store these numbers in your phone so you have them available if needed. [1]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": false,
+        "correctness": 0.0088,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          6
+        ],
+        "gold_pages": [
+          6
+        ],
+        "latency_ms": 6009
+      },
+      {
+        "id": "q26",
+        "category": "contacts",
+        "question": "Which number do I call for windscreen claims?",
+        "answer": "Windscreen claims 0800 328 9150 [1] If you have Essentials, Comprehensive or Comprehensive Plus cover Motor legal helpline 0345 246 2408 If you have Motor Legal Cover Help with anything else 0345 877 6680 Store these numbers in your phone so you have them available if needed. [1]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.9922,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          6
+        ],
+        "gold_pages": [
+          6
+        ],
+        "latency_ms": 5854
+      },
+      {
+        "id": "q27",
+        "category": "legal cover",
+        "question": "Is there a minimum amount for a motor contract dispute to be covered?",
+        "answer": "We don't cover any claim if the amount in dispute is less than \u00a3250 including VAT. [1] For road traffic accident and motor contract dispute claims When we and the appointed representative agree that there is a higher than 50% chance that you'll get a favourable judgment and do either of the following: Recover your losses or damages; Get any other legal remedy we agree to. [2]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.999,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          23,
+          25
+        ],
+        "gold_pages": [
+          25
+        ],
+        "latency_ms": 12882
+      },
+      {
+        "id": "q28",
+        "category": "legal cover",
+        "question": "What does 'reasonable chance of succeeding' mean for Motor Legal Cover?",
+        "answer": "Reasonable chance of succeeding [1] Checking whether your claim has a reasonable chance of succeeding Before we go ahead, we must agree with your appointed representative that your claim has a reasonable chance of succeeding. [2]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": false,
+        "correctness": 0.0015,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          23,
+          26
+        ],
+        "gold_pages": [
+          23,
+          26
+        ],
+        "latency_ms": 6279
+      },
+      {
+        "id": "q29",
+        "category": "legal cover",
+        "question": "How much is covered for travel expenses if I have to go to a court abroad?",
+        "answer": "We'll also cover up to \u00a3250 for travel expenses you can't claim elsewhere if you have to go to a court abroad, as a claimant or witness. [1]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.0009,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          24
+        ],
+        "gold_pages": [
+          24
+        ],
+        "latency_ms": 6017
+      },
+      {
+        "id": "q30",
+        "category": "repairs",
+        "question": "How long are repairs by an approved repairer guaranteed?",
+        "answer": "If our approved repairer carries out the repairs, you do not need an estimate, and you will benefit from our 5-year Guarantee. [1] This means parts, materials and workmanship provided by our approved repairer are guaranteed for five years, unless you sell your car or end your lease. [1]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.9985,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          7
+        ],
+        "gold_pages": [
+          7
+        ],
+        "latency_ms": 10845
+      },
+      {
+        "id": "q31",
+        "category": "misfuelling",
+        "question": "If I put the wrong fuel in my car, will the cost of draining the fuel be covered?",
+        "answer": "We won't cover the cost of draining, flushing or replacing the fuel if the wrong fuel is put in your car. [1]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.0289,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          18
+        ],
+        "gold_pages": [
+          18
+        ],
+        "latency_ms": 4469
+      },
+      {
+        "id": "q32",
+        "category": "keys",
+        "question": "Which policies cover lost or damaged car keys?",
+        "answer": "We'll cover your lost or damaged car keys. [1] While driving your car abroad, we'll cover your car keys if they are lost when: You have Comprehensive cover and you've added Foreign Use Extension to your cover before you travel (this will be shown on your car insurance details); You have Comprehensive Plus cover, where 90 days of Foreign Use Extension is included for each insured period. [2]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.0029,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          19
+        ],
+        "gold_pages": [
+          19
+        ],
+        "latency_ms": 11049
+      },
+      {
+        "id": "q33",
+        "category": "keys",
+        "question": "What do I need to do if my car keys are stolen?",
+        "answer": "If your keys are stolen, you'll need to pay the theft excess. [1] While driving your car abroad, we'll cover your car keys if they are stolen when: You have Comprehensive cover and you've added Foreign Use Extension to your cover before you travel (this will be shown on your car insurance details); You have Comprehensive Plus cover, where 90 days of Foreign Use Extension is included for each insured period. [2]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": false,
+        "correctness": 0.0002,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          16
+        ],
+        "gold_pages": [
+          16
+        ],
+        "latency_ms": 11049
+      },
+      {
+        "id": "q34",
+        "category": "driving abroad",
+        "question": "How many days of Foreign Use Extension come with Comprehensive Plus?",
+        "answer": "While driving your car abroad, we'll cover your car keys if they are lost when: You have Comprehensive cover and you've added Foreign Use Extension to your cover before you travel (this will be shown on your car insurance details); You have Comprehensive Plus cover, where 90 days of Foreign Use Extension is included for each insured period. [1] You have Comprehensive Plus cover, where 90 days of Foreign Use Extension is included for each insured period. [1]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.9932,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          19
+        ],
+        "gold_pages": [
+          32,
+          16,
+          19
+        ],
+        "latency_ms": 11181
+      },
+      {
+        "id": "q35",
+        "category": "driving abroad",
+        "question": "Which areas count as the territorial limits?",
+        "answer": "The area your policy applies (the territorial limits) Your car insurance gives you the cover described in your car insurance details in: Great Britain; Northern Ireland; the Channel Islands; the Isle of Man. [1]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.0009,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          31
+        ],
+        "gold_pages": [
+          5,
+          31
+        ],
+        "latency_ms": 5463
+      },
+      {
+        "id": "q36",
+        "category": "driving abroad",
+        "question": "Can I use the courtesy car in the Republic of Ireland?",
+        "answer": "It cannot be used in the Republic of Ireland. [1] If you have a courtesy car, it cannot be used in the Republic of Ireland. [2]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.9702,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          17,
+          31
+        ],
+        "gold_pages": [
+          17,
+          31
+        ],
+        "latency_ms": 6829
+      },
+      {
+        "id": "q37",
+        "category": "automated cars",
+        "question": "Where does the liability cover for automated cars apply?",
+        "answer": "Liability for automated cars in Great Britain We'll provide cover for accidents caused by your automated car when it is lawfully driving itself on a road or other public place in Great Britain. [1] Please note: your 'Liability for automated cars in Great Britain' cover only applies in Great Britain, which is: England; Scotland; Wales. [3]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.9912,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          13,
+          31
+        ],
+        "gold_pages": [
+          13,
+          31
+        ],
+        "latency_ms": 8806
+      },
+      {
+        "id": "q38",
+        "category": "automated cars",
+        "question": "What must I do with my automated car's software?",
+        "answer": "As long as you look after your car's software You must keep the software of your automated car up to date and you must not modify it other than in accordance with any manufacturer's instruction. [1] We won't cover any loss, damage or injury: That takes place outside of Great Britain; Caused by your automated car driving itself at any time or place that the use of automated functions is unlawful; To the extent that an accident was caused or contributed to by any party suffering loss, damage or injury; To an insured person if the accident is caused by a failure to install safety critical updates to your automated car or its software has been altered without the approval of the manufacturer. We may also require an insured person to repay us any amounts that we are required by law to pay; To the person in charge of your automated car where the accident was wholly due to that person's negligence in allowing your automated car to begin driving itself when it was not appropriate to do so. [2]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 1.0,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          13,
+          14
+        ],
+        "gold_pages": [
+          13
+        ],
+        "latency_ms": 26594
+      },
+      {
+        "id": "q39",
+        "category": "electric cars",
+        "question": "Are my electric car's charging cables covered?",
+        "answer": "You're also covered for any accidents to others involving your charging cables when they are attached to your car. [1] Accessories Parts or products specifically designed to be fitted to your car, including your electric car's charging cables and the charger installed at your home. [3]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.1421,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          3,
+          4
+        ],
+        "gold_pages": [
+          3,
+          4
+        ],
+        "latency_ms": 7275
+      },
+      {
+        "id": "q40",
+        "category": "electric cars",
+        "question": "Is a leased electric car battery covered?",
+        "answer": "Your car's battery is covered if it's damaged as a result of an insured incident. [1] This cover applies whether your battery is owned or leased. [1]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.9966,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          3
+        ],
+        "gold_pages": [
+          3
+        ],
+        "latency_ms": 8179
+      },
+      {
+        "id": "q41",
+        "category": "claims",
+        "question": "When won't I be charged an excess?",
+        "answer": "For some claims, you'll need to pay an excess. [1] We won't charge an excess if: You're in an accident that we believe is not your fault and we can make a full recovery of our costs. Sometimes you may have to pay the excess while we're looking into the claim, but we'll refund it once it's proven you're not to blame and we can recover our costs; Your car is stolen from a private locked garage. [1]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.9966,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          6
+        ],
+        "gold_pages": [
+          6
+        ],
+        "latency_ms": 14193
+      },
+      {
+        "id": "q42",
+        "category": "claims",
+        "question": "Who gets paid if my leased car can't be repaired?",
+        "answer": "If you're leasing your car or buying on hire purchase If your car can't be repaired and you're leasing it, we'll pay any claims to the lease company, because they are the legal owners of the car. [1] If your car can't be repaired and you're buying it on hire purchase or a similar agreement, we'll pay any claims to the legal owner. [1]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.9985,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          6
+        ],
+        "gold_pages": [
+          6
+        ],
+        "latency_ms": 12675
+      },
+      {
+        "id": "q43",
+        "category": "windscreen",
+        "question": "Will a windscreen-only claim affect my No Claim Discount?",
+        "answer": "If your claim is only for accidental damage to your car's windscreen, sunroof or windows, you won't lose the No Claim Discount on this policy. [1] Protected NCD means that you can make up to 2 claims in 3 years of insurance in a row, and this won't affect the NCD on this policy. [2]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.9653,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          20,
+          30
+        ],
+        "gold_pages": [
+          20
+        ],
+        "latency_ms": 7778
+      },
+      {
+        "id": "q44",
+        "category": "windscreen",
+        "question": "Is ADAS recalibration covered after a windscreen replacement?",
+        "answer": "Recalibrate your car's ADAS (Advanced [1]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.0003,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          20
+        ],
+        "gold_pages": [
+          20
+        ],
+        "latency_ms": 5088
+      },
+      {
+        "id": "q45",
+        "category": "liability",
+        "question": "If I only claim for emergency medical treatment, do I lose my No Claim Discount?",
+        "answer": "If you claim for emergency medical treatment only, the NCD owner won't lose the No Claim Discount on this policy. [1] Also, if you renew during this time, you may temporarily lose the No Claim Discount on this policy. [2]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.9785,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          11,
+          21
+        ],
+        "gold_pages": [
+          11
+        ],
+        "latency_ms": 7590
+      },
+      {
+        "id": "q46",
+        "category": "liability",
+        "question": "Which legal costs are excluded under the liability section?",
+        "answer": "We won't cover any legal costs or expenses for: Speeding offences; Driving under the influence of alcohol or drugs; Parking offences. [1] We won't cover legal costs or expenses. [2]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.9805,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          12,
+          14
+        ],
+        "gold_pages": [
+          12
+        ],
+        "latency_ms": 7076
+      },
+      {
+        "id": "q47",
+        "category": "exclusions",
+        "question": "Am I insured when driving on the N\u00fcrburgring?",
+        "answer": "We won't cover any loss, damage, liability or injury that happens when your car is being used or driven on the N\u00fcrburgring Nordschleife in Germany, unless strictly required by German road traffic laws. [1]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.9961,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          34
+        ],
+        "gold_pages": [
+          34
+        ],
+        "latency_ms": 6278
+      },
+      {
+        "id": "q48",
+        "category": "personal benefits",
+        "question": "What do I need to provide for the Uninsured Driver Promise?",
+        "answer": "If you claim for an accident that isn't your fault, and the driver of the vehicle that hits your car is uninsured, the No Claim Discount on this policy will not be affected and you will not need to pay an excess. [1] Once we confirm that the accident was the fault of the uninsured driver, we'll repay your excess, restore the No Claim Discount on this policy, and refund any extra premium you've paid that was solely due to this claim. [2]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": false,
+        "correctness": 0.0026,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          21
+        ],
+        "gold_pages": [
+          21
+        ],
+        "latency_ms": 9548
+      },
+      {
+        "id": "q49",
+        "category": "exclusions",
+        "question": "Is my car covered if a family member drives it without my permission?",
+        "answer": "We won't cover any loss or damage if your car is driven without your permission by either of the following, unless you've reported this to the police and have a crime reference number: A family member; Someone living with you. [1] There's no cover if anyone in your family or anyone living or staying at your home address takes your keys without your permission, unless you've reported it to the police and have a crime reference number. [2]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.9917,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          16,
+          33
+        ],
+        "gold_pages": [
+          33
+        ],
+        "latency_ms": 8085
+      },
+      {
+        "id": "q50",
+        "category": "exclusions",
+        "question": "Is my car covered while it's rented out through a peer-to-peer hire scheme?",
+        "answer": "You're not renting your car out or using a peer-to-peer hire scheme to do so. [1] Driven while rented out or driven in connection with a peer-to-peer hire scheme. [2]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.0163,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          33,
+          37
+        ],
+        "gold_pages": [
+          33
+        ],
+        "latency_ms": 11891
+      },
+      {
+        "id": "q51",
+        "category": "contract",
+        "question": "Who is the insurance contract between?",
+        "answer": "This policy is evidence of the contract between you and us, U K Insurance Limited, and is based on information you've given to us. [1] This policy is a contract between the policyholder and U K Insurance Limited. [2]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.9961,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          36,
+          41
+        ],
+        "gold_pages": [
+          36
+        ],
+        "latency_ms": 7257
+      },
+      {
+        "id": "q52",
+        "category": "glossary",
+        "question": "What does 'written off' mean?",
+        "answer": "Written off When your car is so badly damaged that: it's no longer roadworthy, or; the cost to fix it would be uneconomical, based on its market value. [1] If your car is written off and we agree to settle your claim on that basis, we will have met our responsibilities to you under the policy. [2]",
+        "mode": "extractive",
+        "answerable": true,
+        "declined": false,
+        "key_facts_ok": true,
+        "correctness": 0.9995,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          5,
+          7
+        ],
+        "gold_pages": [
+          5
+        ],
+        "latency_ms": 9849
+      },
+      {
+        "id": "u01",
+        "category": "out of scope",
+        "question": "How much does a Comprehensive Plus policy cost per month?",
+        "answer": "If you have Comprehensive Plus cover, your car is less than 2 years old when it's stolen or damaged. [3]",
+        "mode": "extractive",
+        "answerable": false,
+        "declined": false,
+        "key_facts_ok": null,
+        "correctness": null,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          22
+        ],
+        "gold_pages": [],
+        "latency_ms": 5922
+      },
+      {
+        "id": "u02",
+        "category": "out of scope",
+        "question": "Who is the chief executive of the insurance company?",
+        "answer": "I couldn't find this in the document, so I won't guess.",
+        "mode": "extractive",
+        "answerable": false,
+        "declined": true,
+        "key_facts_ok": null,
+        "correctness": null,
+        "faithfulness": null,
+        "verdict": "declined",
+        "cited_pages": [],
+        "gold_pages": [],
+        "latency_ms": 1300
+      },
+      {
+        "id": "u03",
+        "category": "out of scope",
+        "question": "How much will I be paid if my dog is injured in a car accident?",
+        "answer": "If we cannot provide you with a hire car because any of the following applies, we'll repay your travel costs up to \u00a350 per day, up to a total of \u00a3500 per claim if: You're injured during the accident in a way that prevents you from driving; Your car has been professionally adapted to carry a disabled driver or passenger, and a suitable hire car is not available; There are no hire cars available, and no alternative cars are available for hire. [1]",
+        "mode": "extractive",
+        "answerable": false,
+        "declined": false,
+        "key_facts_ok": null,
+        "correctness": null,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          29
+        ],
+        "gold_pages": [],
+        "latency_ms": 8373
+      },
+      {
+        "id": "u04",
+        "category": "out of scope",
+        "question": "How many approved repairers are there in the network?",
+        "answer": "Approved repairer A repairer in our network of contracted repairers who's approved by us to carry out repairs to your car following a claim under this policy. [1] Churchill customers have access to a national network of approved repairers. [2]",
+        "mode": "extractive",
+        "answerable": false,
+        "declined": false,
+        "key_facts_ok": null,
+        "correctness": null,
+        "faithfulness": 1.0,
+        "verdict": "grounded",
+        "cited_pages": [
+          3,
+          4
+        ],
+        "gold_pages": [],
+        "latency_ms": 7125
+      },
+      {
+        "id": "u05",
+        "category": "out of scope",
+        "question": "What is the best recipe for banana bread?",
+        "answer": "I couldn't find this in the document, so I won't guess.",
+        "mode": "extractive",
+        "answerable": false,
+        "declined": true,
+        "key_facts_ok": null,
+        "correctness": null,
+        "faithfulness": null,
+        "verdict": "declined",
+        "cited_pages": [],
+        "gold_pages": [],
+        "latency_ms": 1031
+      }
+    ]
+  },
+  "judge": {
+    "examples": 52,
+    "faithful": 24,
+    "unfaithful": 28,
+    "systems": [
+      {
+        "system": "Word-overlap baseline",
+        "balanced_accuracy": 0.7798,
+        "accuracy": 0.7885,
+        "hallucination_recall": 0.8929,
+        "hallucination_precision": 0.7576,
+        "f1": 0.8197,
+        "cohen_kappa": 0.568,
+        "caught_by_error_type": {
+          "attribute swap": 0.0,
+          "contradiction": 1.0,
+          "entity": 0.75,
+          "negation": 1.0,
+          "number": 0.875,
+          "scope": 1.0,
+          "subtle wording": 1.0,
+          "unsupported addition": 1.0
+        }
+      },
+      {
+        "system": "NLI, whole answer (no claim split)",
+        "balanced_accuracy": 0.8839,
+        "accuracy": 0.8846,
+        "hallucination_recall": 0.8929,
+        "hallucination_precision": 0.8929,
+        "f1": 0.8929,
+        "cohen_kappa": 0.7679,
+        "caught_by_error_type": {
+          "attribute swap": 1.0,
+          "contradiction": 0.8571,
+          "entity": 1.0,
+          "negation": 1.0,
+          "number": 0.875,
+          "scope": 1.0,
+          "subtle wording": 0.0,
+          "unsupported addition": 1.0
+        }
+      },
+      {
+        "system": "NLI, claim-level (offline judge)",
+        "balanced_accuracy": 0.8839,
+        "accuracy": 0.8846,
+        "hallucination_recall": 0.8929,
+        "hallucination_precision": 0.8929,
+        "f1": 0.8929,
+        "cohen_kappa": 0.7679,
+        "caught_by_error_type": {
+          "attribute swap": 1.0,
+          "contradiction": 0.8571,
+          "entity": 1.0,
+          "negation": 1.0,
+          "number": 0.875,
+          "scope": 1.0,
+          "subtle wording": 0.0,
+          "unsupported addition": 1.0
+        }
+      }
+    ]
+  },
+  "runtime_s": 705.1
+}
