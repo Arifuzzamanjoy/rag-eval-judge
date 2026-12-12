@@ -24,8 +24,31 @@ class Settings(BaseSettings):
     llm_base_url: str = "https://api.llama.com/compat/v1"
     llm_model: str = "Llama-4-Maverick-17B-128E-Instruct-FP8"
     judge_model: str | None = None  # defaults to llm_model
+    # Llama 4 models take images, so the same API does the vision extraction
+    llama_vision_model: str = "Llama-4-Maverick-17B-128E-Instruct-FP8"
     llm_timeout_s: float = 60.0
     llm_max_retries: int = 3
+
+    # --- Backend priority: the first one that passes its health check is used ---
+    # selfhosted = your own OpenAI-compatible VLM server (e.g. vLLM + Qwen2.5-VL on a GPU)
+    # llama      = Meta Llama API (settings above)
+    # openrouter = last resort, always the cheapest suitable model under the price cap
+    # offline    = OCR + rules for extraction, local NLI/extractive mode for Q&A
+    backend_order: str = "selfhosted,llama,openrouter,offline"
+    local_vlm_url: str | None = None
+    local_vlm_model: str | None = None
+    local_vlm_api_key: str | None = None
+    openrouter_api_key: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices(
+            "OPEN_ROUTER_KEY", "OPENROUTER_API_KEY", "RAGJUDGE_OPENROUTER_API_KEY"
+        ),
+    )
+    openrouter_base_url: str = "https://openrouter.ai/api/v1"
+    # hard price cap, USD per 1M tokens; no model above it is ever selected
+    openrouter_max_prompt_per_m: float = 0.50
+    openrouter_max_completion_per_m: float = 1.50
+    run_budget_usd: float = 2.0  # one benchmark run stops cleanly when it has spent this
 
     # --- Local models (downloaded once from Hugging Face, run on CPU) ---
     embed_model: str = "BAAI/bge-small-en-v1.5"
@@ -49,6 +72,18 @@ class Settings(BaseSettings):
     index_dir: Path = ROOT / "data" / "index"
     benchmark_dir: Path = ROOT / "data" / "benchmark"
     reports_dir: Path = ROOT / "reports"
+    extract_dir: Path = ROOT / "data" / "extract"  # synthetic documents + ground truth
+    cache_dir: Path = ROOT / "data" / "cache"  # OCR results, page renders
+    fonts_dir: Path = ROOT / "data" / "fonts"
+    db_path: Path = ROOT / "data" / "agent.db"  # approval queue + audit log
+    sink_path: Path = ROOT / "data" / "downstream.db"  # the mock EMR/ERP
+
+    # --- Document agent ---
+    render_dpi: int = 200
+    ocr_det_arch: str = "db_resnet50"
+    ocr_reco_arch: str = "crnn_vgg16_bn"
+    # a page with fewer real words than this in its text layer is treated as a scan
+    min_text_layer_words: int = 15
 
     @field_validator("llm_api_key")
     @classmethod
@@ -64,6 +99,10 @@ class Settings(BaseSettings):
     @property
     def effective_judge_model(self) -> str:
         return self.judge_model or self.llm_model
+
+    @property
+    def backend_priority(self) -> list[str]:
+        return [b.strip().lower() for b in self.backend_order.split(",") if b.strip()]
 
 
 @lru_cache
