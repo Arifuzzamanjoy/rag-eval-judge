@@ -8,3 +8,9 @@ __pycache__/
 data/corpus/
 data/corpus.bak/
 data/index/
+data/fonts/
+data/extract/docs/
+data/extract/ground_truth.jsonl
+data/extract/dataset.json
+data/cache/
+data/*.db

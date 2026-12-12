@@ -23,6 +23,10 @@ dependencies = [
     "torch>=2.2",
     "sentencepiece>=0.2",
     "protobuf>=4",
+    "pillow==13.0.0",
+    # synthetic document generator
+    "faker==40.69.0",
+    "augraphy==8.2.6",
 ]
 
 [project.optional-dependencies]
