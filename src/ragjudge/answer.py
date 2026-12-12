@@ -90,9 +90,10 @@ class Answerer:
         self.abstain_below = abstain_below
         self.llm_disabled_reason: str | None = None
 
-    def answer(self, question: str, hits: list[Hit]) -> Answer:
+    def answer(self, question: str, hits: list[Hit], *, on_topic: bool = False) -> Answer:
         best = max((h.rerank or 0.0 for h in hits), default=0.0)
-        if not hits or best < self.abstain_below:
+        # refuse when nothing relevant was found, unless a rare word in the question matched
+        if not hits or (best < self.abstain_below and not on_topic):
             return Answer(question, ABSTAIN_TEXT, "extractive", True, hits)
 
         note = None

@@ -104,7 +104,8 @@ class Pipeline:
         t0 = time.perf_counter()
         hits = self.retrieve(question)
         t1 = time.perf_counter()
-        ans = self.answerer.answer(question, hits)
+        on_topic = self.index.rare_term_match(question, hits)
+        ans = self.answerer.answer(question, hits, on_topic=on_topic)
         t2 = time.perf_counter()
         if check:
             verdict = self.judge.evaluate(

@@ -66,7 +66,8 @@ def file_fingerprint(paths: list[Path]) -> str:
 
 
 # ---------------------------------------------------------------------------- cleaning
-_BULLET = re.compile(r"^\s*(?:[>•▪◦\-–]|\d+\.)\s+")
+_BULLET = re.compile(r"^\s*[>•▪◦\-–]\s+")
+_NUMBERED = re.compile(r"^\s*\d{1,3}[.)]\s+\S")  # "1. ...": kept as-is, numbers matter
 _TICK_GLYPH = re.compile(r"^\s*4\s+(?=[A-Z£])")  # PDF font maps ✔ to "4"
 _CROSS_GLYPH = re.compile(r"^\s*(?:8\s+(?=[A-Z£])|✘\s*(?=\S))")  # and ✘ to "8"
 _PAGE_FOOTER = re.compile(r"^\s*Page \d+\s*$", re.I)
@@ -91,8 +92,9 @@ def clean_text(raw: str) -> str:
         if line in (">", "•"):  # bullet marker on its own line; text follows on the next
             out.append("•")
             continue
-        starts_bullet = bool(_BULLET.match(line)) or line.startswith(("✔", "✘"))
-        if starts_bullet:
+        is_numbered = bool(_NUMBERED.match(line))
+        starts_bullet = bool(_BULLET.match(line)) or is_numbered or line.startswith(("✔", "✘"))
+        if starts_bullet and not is_numbered:
             line = _BULLET.sub("• ", line)
         if out:
             prev = out[-1]
@@ -149,6 +151,22 @@ def _section_of(page_text: str, current: str) -> str:
     return current
 
 
+# Generic headings found in most long documents: "Chapter 3: ...", "Surah 102 ...", or a short
+# ALL-CAPS title with an optional note in brackets, e.g. "ABUNDANCE (at-Takathur)".
+_LINE_HEADING = re.compile(
+    r"^(?:(?:Chapter|Part|Surah|Sura|Article|Appendix|Book)\s+[\w.]+\b.{0,70}"
+    r"|(?:\d{1,3}[.)]?\s+)?[A-Z][A-Z'&,\- ]{4,50}(?:\s*\([^)]{2,40}\))?)$"
+)
+
+
+def heading_of(line: str) -> str | None:
+    s = line.lstrip("•✔✘ ").strip()
+    if not _LINE_HEADING.match(s):
+        return None
+    words = re.findall(r"[A-Za-z]{4,}", s)
+    return s if words and len(s.split()) <= 10 else None
+
+
 def chunk_pages(pages: list[Page], size: int = 900, overlap: int = 150) -> list[Chunk]:
     chunks: list[Chunk] = []
     section = ""
@@ -162,7 +180,13 @@ def chunk_pages(pages: list[Page], size: int = 900, overlap: int = 150) -> list[
         buf: list[str] = []
         n = 0
         for piece in pieces:
-            if buf and n + len(piece) > size:
+            heading = heading_of(piece)
+            if heading:
+                # a new heading starts a new chunk, so the title is indexed with its own text
+                if buf:
+                    chunks.append(_mk(pg, section, buf, len(chunks)))
+                buf, n, section = [], 0, heading
+            elif buf and n + len(piece) > size:
                 chunks.append(_mk(pg, section, buf, len(chunks)))
                 # carry a tail of the previous chunk forward as overlap
                 tail: list[str] = []

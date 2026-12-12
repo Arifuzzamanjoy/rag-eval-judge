@@ -65,7 +65,12 @@ class Index:
         self.chunks = chunks
         self.vectors = vectors
         self.embed_model = embed_model
-        self.bm25 = BM25Okapi([tokenize(c.indexed_text) for c in chunks])
+        docs = [tokenize(c.indexed_text) for c in chunks]
+        self.bm25 = BM25Okapi(docs)
+        self.df: dict[str, int] = {}
+        for d in docs:
+            for t in set(d):
+                self.df[t] = self.df.get(t, 0) + 1
 
     # ------------------------------------------------------------ build / persist
     @classmethod
@@ -94,6 +99,15 @@ class Index:
             return None
         chunks = [Chunk(**c) for c in meta["chunks"]]
         return cls(chunks, np.load(directory / "vectors.npy"), embed_model)
+
+    def rare_term_match(self, query: str, hits: list[Hit], max_df: int = 3) -> bool:
+        """Does a rare, specific word from the question (a name, a title, a code) appear in
+        the retrieved text? If so the passage is on topic even when the re-ranker, which was
+        trained on web search queries, isn't confident."""
+        rare = {t for t in tokenize(query) if len(t) >= 4 and 0 < self.df.get(t, 0) <= max_df}
+        if not rare:
+            return False
+        return any(rare & set(tokenize(h.chunk.indexed_text)) for h in hits)
 
     # ------------------------------------------------------------------- search
     def bm25_ranking(self, query: str, n: int) -> list[int]:
